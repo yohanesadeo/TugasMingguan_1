@@ -16,13 +16,24 @@ public class App
 
     public static void main( String[] args )
     {
-        for (int i = 0; condition(i); i++){
-            System.out.println("Jumlah i = " + i); // 0 1 2 3 4 5
-            for (int j = 0; condition(j); j++) {
-                System.out.println("\tJumlah j = " + j);
-            }
-            
+        int x = 0; // control variabel initializer
+
+        while (x <= 5) {
+            System.out.println(x);
+            x++; // adjustment statement
         }
  
+        int y = 0;
+    
+        while (condition(y)) {
+            int n = 0;
+            System.out.println("y => " + y);
+            while (condition(n)) {
+                System.out.println("\tn => " + n);
+                n++;
+            }
+        y++;    
+        }
+
     }
 }
