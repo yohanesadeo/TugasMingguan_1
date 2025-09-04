@@ -1,6 +1,7 @@
 package com.sqabatch24.javadasar;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * Hello world!
@@ -23,14 +24,44 @@ public class App
             11, //10
             12  //11
         };
-        // lorem
-        int[] nilaiHasilCopy = new int[5];
+        
+        for (int i = 0; i < nilai.length; i++) {
+            System.out.println("Nilai ke " + (i + 1) + " adalah = " + nilai[i]);
+        }
 
-        nilaiHasilCopy[0] = nilai[0];
+        String[] daftarBelanja = {
+            "Pepsodent",
+            "Lifeboy",
+            "Lada bubuk",
+            "Bawang putih",
+            "Rinso"
+        };
 
-        System.out.println(nilai[3]);
-        System.out.println(nilai[5]);
-        System.out.println(nilai.length);
-        System.out.println(nilaiHasilCopy[0]);
+        for (String barang: daftarBelanja) {
+            System.out.println(barang);
+        }
+
+        Scanner sn = new Scanner(System.in);
+
+        System.out.print("Masukkan jumlah barang: ");
+        int jumlah = sn.nextInt();
+
+        int tampungan[] = new int[jumlah];
+
+        for(int i = 0; i < tampungan.length; i++) {
+            System.out.print("Masukkan price barang ke " + (i + 1) + " = ");
+            tampungan[i] = sn.nextInt();
+            if (tampungan[i] == 99) {
+                System.out.println("Exit");
+                break;
+                }
+            }
+        
+        for(int j = 0; j < tampungan.length; j++) {
+            System.out.println("Price barang ke " + (j + 1) + " = " + tampungan[j]);
+            }
+        
     }
+
 }
+
