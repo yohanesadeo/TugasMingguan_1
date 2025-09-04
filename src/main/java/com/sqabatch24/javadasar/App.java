@@ -23,7 +23,7 @@ public class App
             11, //10
             12  //11
         };
-        
+        // lorem
         int[] nilaiHasilCopy = new int[5];
 
         nilaiHasilCopy[0] = nilai[0];
