@@ -11,28 +11,28 @@ public class App
 {
     public static void main( String[] args ) {
        
-        int[] prices = new int[10];
-        int index = 0;
-        int total = 0;
+        int[][] myArray = {
+            {1, 2, 3, 4},
+            {5, 6, 7, 8},
+            {9, 10, 11, 12},
+            {13, 14, 15, 16}
+        };
 
-        while (index < prices.length) {
-            Scanner scanner = new Scanner(System.in);
-            System.out.print("Harga barang ke " + (index + 1) + " = ");
-            int temp = scanner.nextInt();
-            if (temp == 99) {
-                break;
+        System.out.println(myArray[1][2]);
+        System.out.println(myArray[3][2]);
+
+        for (int[] baris : myArray) {
+            for (int value : baris) {
+                System.out.println(value);
             }
-            prices[index] = temp;
-            index++;
         }
 
-        for (int price: prices) {
-            total =+ price;
+        for (int baris = 0; baris < myArray.length; baris++) {
+            for (int kolom = 0; kolom < myArray[baris].length; kolom++) {
+                int cell = myArray[baris][kolom];
+                System.out.println("Baris ke " + baris + " Kolom ke " + kolom + " Isi array = " + cell);
+            }
         }
-
-        System.out.println("Total: " + total);
-
-
 
     }
 }
