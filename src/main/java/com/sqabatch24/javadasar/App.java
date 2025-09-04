@@ -11,29 +11,33 @@ public class App
 {
     public static void main( String[] args ) {
        
-        int[][] myArray = {
+        int[][] gameMap = {
             {1, 2, 3, 4},
             {5, 6, 7, 8},
             {9, 10, 11, 12},
             {13, 14, 15, 16}
         };
 
-        System.out.println(myArray[1][2]);
-        System.out.println(myArray[3][2]);
+        int[] mapMusuh = new int[50]; 
+        int jmlMusuh = 0;
 
-        for (int[] baris : myArray) {
-            for (int value : baris) {
-                System.out.println(value);
+        for (int baris = 0; baris < gameMap.length; baris++) {
+            for (int kolom = 0; kolom < gameMap[baris].length; kolom++) {
+                int cell = gameMap[baris][kolom];
+                if (cell % 3 == 0) {
+                    mapMusuh[jmlMusuh] = cell;
+                    jmlMusuh++;
+                }
+                else {
+                    System.out.println("Map yang sisa bagi 3 B = " + baris + " K = " + kolom + " Nilai map = " + cell);
+                }
             }
         }
 
-        for (int baris = 0; baris < myArray.length; baris++) {
-            for (int kolom = 0; kolom < myArray[baris].length; kolom++) {
-                int cell = myArray[baris][kolom];
-                System.out.println("Baris ke " + baris + " Kolom ke " + kolom + " Isi array = " + cell);
+        System.out.println("\nIsi mapMusuh (kelipatan 3):");
+            for (int i = 0; i < jmlMusuh; i++) {
+            System.out.print(mapMusuh[i] + " ");
             }
-        }
-
     }
 }
 
