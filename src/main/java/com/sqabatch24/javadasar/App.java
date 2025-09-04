@@ -8,38 +8,29 @@ import java.util.ArrayList;
  */
 public class App 
 {
-
-    public static boolean condition (int i) {
-        int totalLoop = 5;
-        return i <= totalLoop;
-    }
-
     public static void main( String[] args ) {
-        // BREAK
-        int todo = 0;
-        int task = 10;
-        while (todo < task) {
-            System.out.println(todo);
-            todo++;  
-            if (todo == 6){
-                break;
-            }  
-        }
+        int[] nilai = {
+            1,  //0
+            2,  //1
+            3,  //2
+            4,  //3
+            5,  //4
+            6,  //5
+            7,  //6
+            8,  //7
+            9,  //8
+            10, //9
+            11, //10
+            12  //11
+        };
+        
+        int[] nilaiHasilCopy = new int[5];
 
-        System.out.println("====================================");
+        nilaiHasilCopy[0] = nilai[0];
 
-        int myTodo = 1;
-        int allTask = 20;
-
-        while (myTodo < allTask) {
-            myTodo++;
-            if (myTodo % 2 == 0){
-                continue;
-            }
-            else {
-                System.out.println(myTodo);
-            }
-        }
-
+        System.out.println(nilai[3]);
+        System.out.println(nilai[5]);
+        System.out.println(nilai.length);
+        System.out.println(nilaiHasilCopy[0]);
     }
 }
