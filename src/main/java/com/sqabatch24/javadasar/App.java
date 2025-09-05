@@ -22,7 +22,7 @@ public class App
 
         for (int baris = 0; baris < gameMap.length; baris++) {
             for (int kolom = 0; kolom < gameMap[baris].length; kolom++) {
-                int cell = myArray[baris][kolom];
+                int cell = gameMap[baris][kolom];
                 if (cell % 3 == 0) {
                     spawn += "\nX: " + baris + "," + "Y: " + kolom;
                     continue;
