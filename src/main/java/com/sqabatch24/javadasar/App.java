@@ -3,36 +3,36 @@ package com.sqabatch24.javadasar;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-/**
- * Hello world!
- *
- */
 public class App 
 {
     public static void main( String[] args ) {
-       
-        int[][] gameMap = {
-                { 1, 2, 3, 4 },
-                { 5, 6, 7, 8 },
-                { 9, 10, 11, 12 },
-                { 13, 14, 15, 16 }
-        };
+        /* User user_1 = new User();
+        User user_2 = new User();
+        User user_3 = new User();
 
-        String spawn = "";
+        user_1.nama = "Budi";
+        user_2.nama = "Andika";
+        user_3.nama = "Sintia";
 
-        for (int baris = 0; baris < gameMap.length; baris++) {
-            for (int kolom = 0; kolom < gameMap[baris].length; kolom++) {
-                int cell = gameMap[baris][kolom];
-                if (cell % 3 == 0) {
-                    spawn += "\nX: " + baris + "," + "Y: " + kolom;
-                    continue;
-                }
+        user_1.cetakNama();
+        user_2.cetakNama();
+        user_3.cetakNama(); */
 
-                System.out.println("Safe => X: " + baris + "," + "Y: " + kolom + " " + cell);
-            }
-        }
+        Kendaraan motor = new Kendaraan();
+        motor.setMerek("Honda");
+        motor.setNopol("B 12345 ABC");
+        motor.setHarga(8_000_000);
 
-        System.out.println("Spawn: " + spawn);
+        String merek = motor.getMerek();
+        String nopol = motor.getNopol();
+        int harga = motor.getHarga();
+
+        System.out.println("Merek : " + merek);
+        System.out.println("Nopol : " + nopol);
+        System.out.println("Harga : " + harga);
+
+        User user = new User();
+        user.cetak();
     }
 }
 
