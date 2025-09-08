@@ -6,33 +6,63 @@ import java.util.Scanner;
 public class App 
 {
     public static void main( String[] args ) {
-        /* User user_1 = new User();
-        User user_2 = new User();
-        User user_3 = new User();
+        Product produk01 = new Product();
+        produk01.setId("P001");
+        produk01.setName("Produk 1");
+        produk01.setPrice(25000);
 
-        user_1.nama = "Budi";
-        user_2.nama = "Andika";
-        user_3.nama = "Sintia";
+        Product produk02 = new Product();
+        produk02.setId("P002");
+        produk02.setName("Produk 2");
+        produk02.setPrice(10500);
 
-        user_1.cetakNama();
-        user_2.cetakNama();
-        user_3.cetakNama(); */
+        Product produk03 = new Product();
+        produk03.setId("P003");
+        produk03.setName("Produk 3");
+        produk03.setPrice(94500);
 
-        Kendaraan motor = new Kendaraan();
-        motor.setMerek("Honda");
-        motor.setNopol("B 12345 ABC");
-        motor.setHarga(8_000_000);
+        /* Cart cart1 = new Cart();
+        cart1.setProduct(produk01);
+        cart1.setQuantity(2);
+        cart1.setSubtotal();
 
-        String merek = motor.getMerek();
-        String nopol = motor.getNopol();
-        int harga = motor.getHarga();
+        Cart cart2 = new Cart();
+        cart2.setProduct(produk02);
+        cart2.setQuantity(1);
+        cart2.setSubtotal();
 
-        System.out.println("Merek : " + merek);
-        System.out.println("Nopol : " + nopol);
-        System.out.println("Harga : " + harga);
+        Cart cart3 = new Cart();
+        cart3.setProduct(produk03);
+        cart3.setQuantity(5);
+        cart3.setSubtotal(); */
 
-        User user = new User();
-        user.cetak();
+        Cart[] carts = {
+            new Cart(produk01, 2),
+            new Cart(produk02, 1),
+            new Cart(produk03, 5)
+        };
+
+        Payment paymentSummary = new Payment(carts);
+
+        paymentSummary.summary(); 
+
+        /* System.out.println(cart1.getProduct().getName());
+        System.out.println("Harga: " + cart1.getProduct().getPrice());
+        System.out.println("Quantity: " + cart1.getQuantity());
+        System.out.println("Subtotal: " + cart1.getSubtotal());
+
+        System.out.println(cart2.getProduct().getName());
+        System.out.println("Harga: " + cart2.getProduct().getPrice());
+        System.out.println("Quantity: " + cart2.getQuantity());
+        System.out.println("Subtotal: " + cart2.getSubtotal());
+
+        System.out.println(cart3.getProduct().getName());
+        System.out.println("Harga: " + cart3.getProduct().getPrice());
+        System.out.println("Quantity: " + cart3.getQuantity());
+        System.out.println("Subtotal: " + cart3.getSubtotal());
+
+        // quantity => keranjang belanja => object cart
+        // stock => punya produk */
     }
 }
 
