@@ -3,40 +3,63 @@ package com.sqabatch24.javadasar;
 public class Payment {
     private int grandTotal;
     private Cart[] carts;
+    private Diskon discount; // pakai kelas Diskon (sesuai diagram)
 
     public Payment(Cart[] carts) {
         this.carts = carts;
-        grandTotal = 0;
-    }
-
-    private void calculate() {
-        for (Cart cart : carts) {
-            grandTotal += cart.getSubtotal();
-        }
+        calculate();
     }
 
     public int getGrandTotal() {
         return grandTotal;
     }
 
-    public void summary() {
-       for (Cart cart : carts) {
-            System.out.println(cart.getProduct().getName());
-            System.out.println("Harga: " + cart.getProduct().getPrice());
-            System.out.println("Quantity: " + cart.getQuantity());
-            System.out.println("Subtotal: " + cart.getSubtotal());
-        }; 
-    // pertotal - diskon 30/50/70
-        System.out.println("Harga before discount: " + grandTotal);
-        System.out.println("Diskon: " + "sample 50%");
-        System.out.println("Harga diskon: " + "masukinb harga diskon");
-        System.out.println("Harga after discount: " + "masukin after diskon");
+    public void setDiscount(Diskon discount) {
+        this.discount = discount;
     }
 
-  // method buat dapetin harga diskon (diskon yang udeh berbentuk harga)
-  // hargaDiskon = grandTotal * (diskon / 100)
+    // -- private methods (sesuai diagram) --
+    private void calculate() {
+        grandTotal = 0;
+        if (carts != null) {
+            for (Cart c : carts) {
+                if (c != null) {
+                    grandTotal += c.getSubtotal();
+                }
+            }
+        }
+    }
 
-  // method buat dapeting total harga yang udeh di potong harga diskon
-  // grandTotal - hargaDiskon
-    
+    private double calculateDiscount() {
+        if (discount == null) return 0.0;
+        return grandTotal * (discount.getDiskon() / 100.0);
+    }
+
+    private double calculateDiscountPrice() {
+        return grandTotal - calculateDiscount();
+    }
+
+    public void summary() {
+        System.out.println("\n===== Summary =====");
+
+        // tampilkan semua barang
+        if (carts != null) {
+            for (Cart c : carts) {
+                Product p = c.getProduct();
+                if (p != null) {
+                    System.out.println("- " + p.getName()
+                            + " | Qty: " + c.getQuantity()
+                            + " | Harga: " + p.getPrice()
+                            + " | Subtotal: " + c.getSubtotal());
+                }
+            }
+        }
+
+        // total dan diskon
+        System.out.println("Harga before discount: " + grandTotal);
+        System.out.println("Diskon: " + discount.getDiskon() + "%");
+        System.out.println("Harga diskon: " + calculateDiscount());
+        System.out.println("Harga after discount: " + calculateDiscountPrice());
+    }
 }
+

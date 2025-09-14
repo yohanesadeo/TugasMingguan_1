@@ -1,68 +1,65 @@
 package com.sqabatch24.javadasar;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
-public class App 
-{
-    public static void main( String[] args ) {
-        Product produk01 = new Product();
-        produk01.setId("P001");
-        produk01.setName("Produk 1");
-        produk01.setPrice(25000);
+public class App {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        Product produk02 = new Product();
-        produk02.setId("P002");
-        produk02.setName("Produk 2");
-        produk02.setPrice(10500);
+        // Tentukan jumlah cart (item yang dibeli)
+        System.out.print("Masukkan jumlah produk: ");
+        int n = sc.nextInt();
+        sc.nextLine();
 
-        Product produk03 = new Product();
-        produk03.setId("P003");
-        produk03.setName("Produk 3");
-        produk03.setPrice(94500);
+        Cart[] carts = new Cart[n];
 
-        /* Cart cart1 = new Cart();
-        cart1.setProduct(produk01);
-        cart1.setQuantity(2);
-        cart1.setSubtotal();
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nProduk ke-" + (i + 1));
 
-        Cart cart2 = new Cart();
-        cart2.setProduct(produk02);
-        cart2.setQuantity(1);
-        cart2.setSubtotal();
+            System.out.print("Masukkan ID produk: ");
+            String id = sc.nextLine();
 
-        Cart cart3 = new Cart();
-        cart3.setProduct(produk03);
-        cart3.setQuantity(5);
-        cart3.setSubtotal(); */
+            System.out.print("Masukkan nama produk: ");
+            String name = sc.nextLine();
 
-        Cart[] carts = {
-            new Cart(produk01, 2),
-            new Cart(produk02, 1),
-            new Cart(produk03, 5)
-        };
+            System.out.print("Masukkan harga produk (int): ");
+            int price = sc.nextInt();
 
-        Payment paymentSummary = new Payment(carts);
+            System.out.print("Masukkan quantity (byte): ");
+            byte qty = sc.nextByte();
+            sc.nextLine();
 
-        paymentSummary.summary(); 
+            Product p = new Product();
+            p.setId(id);
+            p.setName(name);
+            p.setPrice(price);
 
-        /* System.out.println(cart1.getProduct().getName());
-        System.out.println("Harga: " + cart1.getProduct().getPrice());
-        System.out.println("Quantity: " + cart1.getQuantity());
-        System.out.println("Subtotal: " + cart1.getSubtotal());
+            Cart c = new Cart();
+            c.setProduct(p);
+            c.setQuantity(qty);
+            c.setSubtotal();     // hitung subtotal = price * qty
 
-        System.out.println(cart2.getProduct().getName());
-        System.out.println("Harga: " + cart2.getProduct().getPrice());
-        System.out.println("Quantity: " + cart2.getQuantity());
-        System.out.println("Subtotal: " + cart2.getSubtotal());
+            carts[i] = c;
+        }
 
-        System.out.println(cart3.getProduct().getName());
-        System.out.println("Harga: " + cart3.getProduct().getPrice());
-        System.out.println("Quantity: " + cart3.getQuantity());
-        System.out.println("Subtotal: " + cart3.getSubtotal());
+        // Pilihan diskon hanya 30 / 50 / 70
+        int d;
+        while (true) {
+            System.out.print("\nPilih diskon (30/50/70): ");
+            d = sc.nextInt();
+            if (d == 30 || d == 50 || d == 70) break;
+            System.out.println("Pilihan diskon tidak valid. Coba lagi (30/50/70).");
+        }
 
-        // quantity => keranjang belanja => object cart
-        // stock => punya produk */
+        Diskon diskon = new Diskon();
+        diskon.setDiskon(d);
+
+        Payment pay = new Payment(carts);
+        pay.setDiscount(diskon);
+        pay.summary();
+
+        sc.close();
     }
 }
+
 
